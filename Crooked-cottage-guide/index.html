@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#354b3b">
+<title>Crooked Cottage | Guest Guide</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#f7f4ed;
+  color:#393b34;
+  font-family:Arial,sans-serif;
+}
+.hero{
+  min-height:390px;
+  background:linear-gradient(135deg,#354b3b,#203c30);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:35px 20px;
+}
+.hero small{letter-spacing:5px}
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:42px;
+  margin:20px 0;
+}
+.hero p{font-size:18px;font-style:italic}
+main{max-width:850px;margin:auto;padding:25px 16px 45px}
+.intro{text-align:center;padding:25px 10px}
+h2,h3{font-family:Georgia,serif;color:#354b3b}
+.intro h2{font-size:30px}
+.menu{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:25px 0;
+}
+.menu button{
+  background:white;
+  border:1px solid #deded3;
+  border-radius:13px;
+  padding:22px 8px;
+  min-height:88px;
+  font-size:15px;
+  color:#354b3b;
+  cursor:pointer;
+}
+.menu button span{display:block;font-size:23px;margin-bottom:9px}
+.info{
+  display:none;
+  background:white;
+  padding:25px 22px;
+  border-radius:14px;
+  line-height:1.7;
+  margin:20px 0;
+}
+.info.active{display:block}
+.contact{
+  display:inline-block;
+  background:#354b3b;
+  color:white;
+  padding:13px 18px;
+  border-radius:8px;
+  text-decoration:none;
+  margin:8px 0;
+}
+.back{
+  background:#354b3b;
+  color:white;
+  border:0;
+  padding:12px 18px;
+  border-radius:7px;
+  cursor:pointer;
+}
+footer{
+  background:#354b3b;
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+  line-height:1.8;
+}
+@media(max-width:480px){
+  .hero h1{font-size:34px}
+  .menu button{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <small>WELCOME TO</small>
+  <h1>CROOKED COTTAGE</h1>
+  <p>Your private country escape</p>
+  <div>HARTBEESPOORT · SOUTH AFRICA</div>
+</section>
+
+<main>
+<div class="intro">
+  <h2>It's lovely to have you here!</h2>
+  <p>Welcome to Crooked Cottage. We are delighted to have you as our guests.</p>
+  <p>Relax, unwind and enjoy your private country retreat. This guide contains useful information for your stay.</p>
+</div>
+
+<div class="menu">
+<button onclick="show('arrival')"><span>🔑</span>Arrival & Check-in</button>
+<button onclick="show('property')"><span>🏡</span>The Cottage</button>
+<button onclick="show('jacuzzi')"><span>🛁</span>Jacuzzi & Safety</button>
+<button onclick="show('wifi')"><span>📶</span>Wi-Fi & TV</button>
+<button onclick="show('kitchen')"><span>🍽️</span>Kitchen & Braai</button>
+<button onclick="show('rules')"><span>📋</span>House Rules</button>
+<button onclick="show('nearby')"><span>📍</span>Explore Harties</button>
+<button onclick="show('checkout')"><span>🧳</span>Check-out</button>
+<button onclick="show('contact')"><span>☎️</span>Contact Us</button>
+</div>
+
+<div id="information" class="info"></div>
+
+</main>
+
+<footer>
+<strong>CROOKED COTTAGE</strong><br>
+Your private country escape.<br>
+Hartbeespoort · South Africa<br>
+We hope you enjoy your stay!
+</footer>
+
+<script>
+const pages={
+
+arrival:`<h3>Arrival & Check-in</h3>
+<p>Welcome to Crooked Cottage!</p>
+<p>Your check-in and check-out arrangements will be confirmed before your stay.</p>
+<p>Arrival and gate access instructions will be sent to you privately before arrival.</p>`,
+
+property:`<h3>Your Home Away From Home</h3>
+<p>Crooked Cottage is a private self-catering accommodation unit in the beautiful Hartbeespoort area.</p>
+<ul>
+<li>Accommodation for up to 6 guests.</li>
+<li>Private jacuzzi.</li>
+<li>Fully equipped self-catering facilities.</li>
+<li>Private cottage accommodation.</li>
+</ul>
+<p>The cottage is rented as one complete unit, not per person.</p>`,
+
+jacuzzi:`<h3>Jacuzzi & Safety</h3>
+<p>The jacuzzi is private and available for your enjoyment during your stay.</p>
+<p>Please use the jacuzzi responsibly and supervise children at all times.</p>
+<p>Guests use the jacuzzi at their own risk.</p>`,
+
+wifi:`<h3>Wi-Fi & TV</h3>
+<p>Wi-Fi network and password details will be provided to guests privately.</p>
+<p>Enjoy your entertainment during your stay.</p>`,
+
+kitchen:`<h3>Kitchen & Braai</h3>
+<p>Crooked Cottage offers self-catering facilities.</p>
+<p>Please leave the kitchen and braai area clean and tidy after use.</p>`,
+
+rules:`<h3>House Rules</h3>
+<ul>
+<li>Please respect the property and its surroundings.</li>
+<li>Keep noise to a reasonable level.</li>
+<li>Do not exceed the confirmed number of guests.</li>
+<li>Please supervise children at all times.</li>
+<li>Report any damage or maintenance issues promptly.</li>
+<li>Please leave the cottage reasonably tidy.</li>
+</ul>
+<p><strong>Pets:</strong> Dogs are permitted by prior arrangement. A pet fee of R250 per stay applies.</p>`,
+
+nearby:`<h3>Things to Do Nearby</h3>
+<p>Discover the beautiful Hartbeespoort and Magaliesberg area during your stay.</p>
+<p>Our favourite local recommendations will be added here.</p>`,
+
+checkout:`<h3>Before You Leave</h3>
+<p>Your check-out arrangements will be confirmed before your stay.</p>
+<p>Before departure, please:</p>
+<ul>
+<li>Switch off lights and appliances.</li>
+<li>Close windows and doors.</li>
+<li>Leave the cottage reasonably tidy.</li>
+<li>Wash used dishes and kitchen equipment.</li>
+<li>Ensure the property is securely locked.</li>
+</ul>
+<p>Thank you for staying at Crooked Cottage. We hope to welcome you again!</p>`,
+
+contact:`<h3>Need Assistance?</h3>
+<p>We are here to make your stay comfortable and memorable.</p>
+<p>Contact your host on WhatsApp if you need assistance.</p>
+<a class="contact" href="https://wa.me/27836017646" target="_blank" rel="noopener">💬 CHAT WITH YOUR HOST</a>`
+
+};
+
+function show(page){
+ const box=document.getElementById('information');
+ box.innerHTML=pages[page]+'<p><button class="back" onclick="closeInfo()">← Back to menu</button></p>';
+ box.classList.add('active');
+ box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function closeInfo(){
+ document.getElementById('information').classList.remove('active');
+}
+</script>
+
+</body>
+</html>
