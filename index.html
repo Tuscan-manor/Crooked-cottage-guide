@@ -259,6 +259,61 @@ function show(page){
 function closeInfo(){
  document.getElementById('information').classList.remove('active');
 }
+ 
+document.querySelectorAll('section img').forEach(img => {
+  img.style.cursor = 'zoom-in';
+
+  img.addEventListener('click', () => {
+    const overlay = document.createElement('div');
+
+    overlay.style.cssText = `
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.92);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+      padding:20px;
+      cursor:zoom-out;
+    `;
+
+    const largePhoto = document.createElement('img');
+    largePhoto.src = img.src;
+    largePhoto.style.cssText = `
+      max-width:100%;
+      max-height:90vh;
+      object-fit:contain;
+      border-radius:8px;
+    `;
+
+    const close = document.createElement('button');
+    close.textContent = '×';
+    close.style.cssText = `
+      position:absolute;
+      top:15px;
+      right:20px;
+      background:white;
+      color:#333;
+      border:0;
+      border-radius:50%;
+      width:42px;
+      height:42px;
+      font-size:30px;
+      cursor:pointer;
+    `;
+
+    overlay.appendChild(largePhoto);
+    overlay.appendChild(close);
+    document.body.appendChild(overlay);
+
+    close.onclick = () => overlay.remove();
+    overlay.onclick = e => {
+      if (e.target === overlay) overlay.remove();
+    };
+  });
+});
+
 </script>
 </body>
 </html>
