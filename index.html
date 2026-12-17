@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#354b3b">
+<title>Crooked Cottage | Guest Guide</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f7f4ed;
+ color:#393b34;
+ font-family:Arial,sans-serif;
+}
+.hero{
+ min-height:390px;
+ background:linear-gradient(135deg,#354b3b,#203c30);
+ color:white;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:35px 20px;
+}
+.hero small{letter-spacing:5px;color:#eee0c4}
+.hero h1{
+ font-family:Georgia,serif;
+ font-size:42px;
+ margin:20px 0;
+}
+.hero p{font-size:18px;font-style:italic}
+main{max-width:850px;margin:auto;padding:25px 16px 45px}
+.intro{text-align:center;padding:25px 10px}
+h2,h3{font-family:Georgia,serif;color:#354b3b}
+h2{font-size:30px}
+.menu{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.menu button{
+ background:white;
+ border:1px solid #deded2;
+ border-radius:13px;
+ padding:22px 8px;
+ color:#354b3b;
+ font-size:15px;
+ cursor:pointer;
+}
+.menu button span{display:block;font-size:23px;margin-bottom:8px}
+.info{
+ display:none;
+ background:white;
+ border-radius:14px;
+ padding:25px;
+ margin-top:22px;
+ line-height:1.7;
+}
+.info.active{display:block}
+.info a,.contact{
+ color:#354b3b;
+ font-weight:bold;
+}
+.contact{
+ display:inline-block;
+ background:#354b3b;
+ color:white!important;
+ text-decoration:none;
+ padding:13px 18px;
+ border-radius:8px;
+ margin:8px 0;
+}
+.back{
+ background:#354b3b;
+ color:white;
+ border:0;
+ border-radius:7px;
+ padding:11px 16px;
+ margin-top:18px;
+ cursor:pointer;
+}
+footer{
+ text-align:center;
+ background:#354b3b;
+ color:white;
+ padding:30px 15px;
+ line-height:1.8;
+}
+footer a{color:white}
+@media(max-width:420px){
+ .hero h1{font-size:34px}
+ .menu button{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+ <small>WELCOME TO</small>
+ <h1>CROOKED COTTAGE</h1>
+ <p>Your little country escape</p>
+ <div>HARTBEESPOORT · SOUTH AFRICA</div>
+</section>
+
+<main>
+ <div class="intro">
+  <h2>It's lovely to have you here!</h2>
+  <p>Welcome to Crooked Cottage. We are delighted to have you as our guests.</p>
+  <p>Relax, unwind and enjoy your private country retreat. This guide contains useful information to help you enjoy your stay.</p>
+ </div>
+
+ <div class="menu">
+  <button onclick="show('arrival')"><span>🔑</span>Arrival & Check-in</button>
+  <button onclick="show('property')"><span>🏡</span>The Cottage</button>
+  <button onclick="show('jacuzzi')"><span>🛁</span>Jacuzzi & Safety</button>
+  <button onclick="show('kitchen')"><span>🍽️</span>Kitchen & Braai</button>
+  <button onclick="show('rules')"><span>📋</span>House Rules</button>
+  <button onclick="show('pets')"><span>🐾</span>Pets</button>
+  <button onclick="show('nearby')"><span>📍</span>Explore Harties</button>
+  <button onclick="show('checkout')"><span>🧳</span>Check-out</button>
+  <button onclick="show('contact')"><span>☎️</span>Contact Us</button>
+  <button onclick="window.open('https://g.page/r/CaToLQyNTWqNEBM/review','_blank')"><span>⭐</span>Leave a Google Review</button>
+ </div>
+
+ <div id="information" class="info"></div>
+</main>
+
+<footer>
+ <strong>CROOKED COTTAGE</strong><br>
+ Your home away from home.<br>
+ Hartbeespoort · South Africa<br>
+ We hope you enjoy every moment of your stay.
+</footer>
+
+<script>
+const pages={
+
+arrival:`<h3>Arrival & Check-in</h3>
+<p>Welcome to Crooked Cottage!</p>
+<p>Your arrival arrangements and check-in details will be confirmed before your stay.</p>
+<p>Gate access and key instructions will be sent to you privately before arrival.</p>`,
+
+property:`<h3>Your Home Away From Home</h3>
+<p>Crooked Cottage is a private, self-catering country retreat in the Hartbeespoort area.</p>
+<ul>
+<li>Accommodation for up to 6 guests.</li>
+<li>Private cottage for your exclusive use.</li>
+<li>Private jacuzzi.</li>
+<li>Self-catering accommodation.</li>
+</ul>
+<p>Make yourself at home and enjoy your stay!</p>`,
+
+jacuzzi:`<h3>Jacuzzi & Safety</h3>
+<p>The jacuzzi is private and available exclusively to you during your stay.</p>
+<ul>
+<li>Please supervise children at all times.</li>
+<li>Use the jacuzzi responsibly.</li>
+<li>Please leave the area clean and tidy after use.</li>
+<li>Guests use the jacuzzi at their own risk.</li>
+</ul>`,
+
+kitchen:`<h3>Kitchen & Braai</h3>
+<p>Crooked Cottage is self-catering, allowing you to prepare and enjoy your own meals.</p>
+<p>Please leave the kitchen and braai area clean after use.</p>
+<p>Remember to switch off appliances when not in use.</p>`,
+
+rules:`<h3>House Rules</h3>
+<ul>
+<li>Please respect the cottage and its surroundings.</li>
+<li>Keep noise to a considerate level.</li>
+<li>No parties or events without prior permission.</li>
+<li>Please do not exceed the booked number of guests.</li>
+<li>Look after the furniture and equipment.</li>
+<li>Please leave the cottage reasonably tidy.</li>
+<li>No fireworks allowed.</li>
+</ul>
+<p>Thank you for helping us keep Crooked Cottage beautiful.</p>`,
+
+pets:`<h3>Travelling With Your Dog</h3>
+<p>Dogs are welcome by prior arrangement.</p>
+<p>A pet fee of <strong>R250 per stay</strong> applies.</p>
+<p>Please keep your dog under control and clean up after your pet. Please do not allow pets on furniture or beds.</p>`,
+
+nearby:`<h3>Things to Do Nearby</h3>
+<p>Discover the beautiful Hartbeespoort and Magaliesberg area. Please check opening times and prices before visiting.</p>
+<hr>
+<h3>🚡 Harties Aerial Cableway</h3>
+<p>Enjoy spectacular views from the top of the Magaliesberg.</p>
+<a href="https://www.google.com/maps/search/?api=1&query=Harties+Aerial+Cableway" target="_blank">📍 OPEN IN MAPS</a>
+<hr>
+<h3>🐘 Elephant Sanctuary Hartbeespoort</h3>
+<p>An educational wildlife experience with rescued elephants.</p>
+<a href="https://www.google.com/maps/search/?api=1&query=Elephant+Sanctuary+Hartbeespoort" target="_blank">📍 OPEN IN MAPS</a>
+<hr>
+<h3>🐍 Snake and Animal Park</h3>
+<p>Discover fascinating wildlife near Hartbeespoort Dam.</p>
+<a href="https://www.google.com/maps/search/?api=1&query=Hartbeespoort+Snake+and+Animal+Park" target="_blank">📍 OPEN IN MAPS</a>
+<hr>
+<h3>🐎 Horse and Trails Unlimited</h3>
+<p>Enjoy scenic horse trails and outdoor activities in the area.</p>
+<a href="https://www.google.com/maps/search/?api=1&query=Horse+and+Trails+Unlimited+Hartbeespoort" target="_blank">📍 OPEN IN MAPS</a>`,
+
+checkout:`<h3>Before You Leave</h3>
+<p>Your check-out arrangements will be confirmed before departure.</p>
+<ul>
+<li>Switch off lights and appliances.</li>
+<li>Close windows and doors.</li>
+<li>Leave the cottage reasonably tidy.</li>
+<li>Wash used dishes and kitchen equipment.</li>
+<li>Please check that you have all your belongings.</li>
+</ul>
+<p>Thank you for staying at Crooked Cottage. We hope to welcome you again!</p>`,
+
+contact:`<h3>Need Assistance?</h3>
+<p>We are here to make your stay comfortable and memorable.</p>
+<p>Need help during your stay? Send us a WhatsApp message.</p>
+<a class="contact" href="https://wa.me/27836017647" target="_blank">💬 CHAT WITH YOUR HOST</a>`
+};
+
+function show(page){
+ const box=document.getElementById('information');
+ box.innerHTML=pages[page]+'<br><button class="back" onclick="closeInfo()">← Back to menu</button>';
+ box.classList.add('active');
+ box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closeInfo(){
+ document.getElementById('information').classList.remove('active');
+}
+</script>
+</body>
+</html>
