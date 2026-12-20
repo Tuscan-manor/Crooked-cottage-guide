@@ -238,6 +238,7 @@ function show(page){
  const box=document.getElementById('information');
  box.innerHTML=pages[page]+'<br><button class="back" onclick="closeInfo()">← Back to menu</button>';
  box.classList.add('active');
+ box.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function closeInfo(){
  document.getElementById('information').classList.remove('active');
